@@ -16,6 +16,18 @@ The solution fine-tunes a SegFormer with a MiT-B5 encoder, trains one model per 
 
 The competition dataset is not included in this repository.
 
+## Ringkasan untuk HR dan pembaca non-IT
+
+**Masalahnya.** Dari foto jalan, tandai bagian mana yang berlubang, sampai tingkat piksel.
+
+**Yang saya kerjakan.** Melatih model pengolah citra (SegFormer) pada 498 foto jalan berlabel, lalu menguji model dengan validasi silang 5 bagian supaya skornya tidak kebetulan.
+
+**Hasilnya.** Peringkat 8 dari 260 tim di Data Science ARA 7.0 (ITS), skor Dice 0,804 di leaderboard private. Peringkat kami naik dari 27 (public) ke 8 (private), karena model dipilih dari validasi sendiri, bukan dari leaderboard public yang kecil.
+
+**Gunanya di perusahaan.** Cara yang sama dipakai untuk inspeksi visual otomatis: menilai kerusakan kendaraan dari foto klaim asuransi, mendeteksi cacat produk di lini pabrik, atau memetakan kerusakan jalan dan aset dari foto lapangan.
+
+**Kemampuan yang terbukti.** Computer vision · fine-tuning model pretrained · validasi silang · memilih model dari bukti, bukan dari skor sesaat.
+
 ## Approach
 
 **Model.** `smp.Segformer` (segmentation-models-pytorch) with an ImageNet-pretrained `mit_b5` encoder and one output channel. Images are resized to 512×512.
